@@ -34,9 +34,9 @@ for image in $(fd . ./ --type file -E "original-images_*" -L -e jpeg -e jpg -e p
         err "Output file '$jxl' already exists"
     else if cjxl --lossless_jpeg=1 -q 100 -e 10 "$image" "$jxl"
         info "$(du -h "$image" | cut -f 1) -> $(du -h "$jxl" | cut -f 1)"
-        if not mv -vt "$trashdir" "$image"
-            err "Failed to trash '$image'"
-        end
+
+        mv -vt "$trashdir" "$image"
+        or err "Failed to trash '$image'"
     else
         info "Failed to process '$image', skipping!"
     end
