@@ -44,7 +44,7 @@ for image in $(fd . ./ --type file -E "original-images_*" -L -e jpeg -e jpg -e p
     info
 end
 
-if rmdir "$trashdir"
+if rmdir "$trashdir" 2>/dev/null
     info "removed empty trash directory at '$trashdir'"
 else
     read -P "Delete original images in '$trashdir' now? [y/N] " input
